@@ -5,21 +5,8 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const tags = (list) => (list?.length ? `<ul class="tags">${list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "");
-const link = (href, text, cls = "") =>
-  href ? `<a${cls && ` class="${cls}"`} href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${esc(text)}</a>` : "";
-// Fake but stable resource id, e.g. "i-3f9a12c0", so entries look like real resources.
-const rid = (prefix, s) => {
-  let h = 2166136261;
-  for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  return `${prefix}-${(h >>> 0).toString(16).padStart(8, "0")}`;
-};
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-const fill = (id, list, render) => {
-  const el = document.getElementById(id);
-  if (!list?.length) return el.closest(".group, .bucket, .view").classList.add("empty");
-  el.innerHTML = list.map(render).join("");
-};
+const link = (href, text) =>
+  href ? `<a href="${esc(href)}"${/^(https?:|.*\.pdf$)/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${esc(text)}</a>` : "";
 
 /* ---------- split flaps ---------- */
 
@@ -60,247 +47,101 @@ const sweep = (root, { text, delay = 0, step = 38, steps = 4 } = {}) =>
 
 /* ---------- content ---------- */
 
-document.title = `${S.name} · ${S.title}`;
+const each = (list, render) => (list || []).map(render).join("");
+const para = (text, cls) => (text ? `<p${cls ? ` class="${cls}"` : ""}>${esc(text)}</p>` : "");
+const points = (list) => (list?.length ? `<ul>${each(list, (p) => `<li>${esc(p)}</li>`)}</ul>` : "");
+const meta = (...parts) => para(parts.filter(Boolean).join(" · "), "meta");
+// Every section is one panel of rows: a label or date on the left, the content on the right.
+const row = (rail, body) => (body ? `<div class="row"><div class="rail">${rail}</div><div class="body">${body}</div></div>` : "");
+const group = (title, body) => row(`<h3>${esc(title)}</h3>`, body);
+const dated = (list) => (list?.length ? `<dl>${each(list, (x) => `<div><dt>${esc(x.name)}</dt><dd>${esc(x.year)}</dd></div>`)}</dl>` : "");
+const projects = (category) =>
+  each((S.projects || []).filter((p) => p.category === category), (p) => {
+    const links = link(p.pdf, "Read paper (PDF)") + link(p.repo, "Source") + link(p.demo, "Live demo");
+    return `<article><h4>${esc(p.name)}</h4>${para(p.description)}${meta((p.tags || []).join(", "))}${links && `<p class="more">${links}</p>`}</article>`;
+  });
+
+const VIEWS = {
+  experience: ["Experience", each(S.experience, (x) =>
+    row(para([x.start, x.end].filter(Boolean).join(" to ")) + para(x.location, "meta"),
+      `<h3>${esc(x.role)}</h3>${meta(x.org)}${points(x.bullets)}${meta((x.tags || []).join(", "))}`))],
+  competitions: ["Competitions", each(S.competitions, (c) =>
+    row(c.result ? `<p class="result" data-text="${esc(c.result.toUpperCase())}">${flaps(c.result)}</p>` : "", `<h3>${esc(c.name)}</h3>${meta(c.date, c.role)}${para(c.details)}`))],
+  projects: ["Projects", group("Network Design", projects("network")) + group("Side Projects", projects("personal")) + group("Research and Proposals", projects("papers"))],
+  education: ["Education", group("Education", each(S.education, (e) => `<article><h4>${esc(e.degree)}</h4>${meta(e.school, e.when)}${para(e.note)}</article>`))
+    + group("Certifications", dated(S.certifications)) + group("Honors and awards", dated(S.honors))
+    + group("Coursework", each(S.coursework, (t) => `<article><h4>${esc(t.term)}</h4>${points(t.courses)}</article>`))],
+  skills: ["Skills", each(Object.entries(S.skills || {}), ([name, list]) => group(name, para(list.join(", "))))],
+  contact: ["Contact", each(S.contact, (c) => row(para(c.label), `<p class="reach">${link(c.href, c.text)}</p>`))],
+};
+const ids = Object.keys(VIEWS).filter((id) => VIEWS[id][1]); // sections without content disappear
+
 $$("[data-bind]").forEach((el) => (el.textContent = S[el.dataset.bind] ?? ""));
 $("#year").textContent = new Date().getFullYear();
-$("#deployed").textContent = new Date(document.lastModified).toISOString().slice(0, 10);
 const resume = $("#resume-link");
 S.resumeUrl ? (resume.href = S.resumeUrl) : resume.remove();
-
 const words = S.name.split(" ");
-const widest = Math.max(...words.map((w) => w.length));
-$("#name").innerHTML = `<span class="sr">${esc(S.name)}</span>` + words.map((w) => `<span class="word" aria-hidden="true">${flaps(w)}</span>`).join("");
-$(".marquee").style.cssText = `--cells:${widest};--free:${widest - words[0].length}`;
-$(".marquee").classList.toggle("has-gap", widest - words[0].length > 1); // room for the summary beside the first name
+$("#name").innerHTML = `<span class="sr">${esc(S.name)}</span>` + words.map((w) => `<span class="word" aria-hidden="true" data-text="${esc(w.toUpperCase())}">${flaps(w)}</span>`).join("");
+$("#name").style.cssText = `--letters:${S.name.replace(/ /g, "").length};--longest:${Math.max(...words.map((w) => w.length))};--gaps:${words.length - 1}`;
+$("#nav").innerHTML = each(ids, (id) => `<a href="#${id}">${VIEWS[id][0]}</a>`);
+$("#reach").innerHTML = each(S.contact, (c) => `<li>${link(c.href, c.text)}</li>`);
+// [text](address) in the summary becomes a link; everything else is escaped.
+const prose = (text) => (text || "").split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
+  const [, label, href] = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/) || [];
+  return href ? link(href, label) : esc(part);
+}).join("");
+const block = (title, body) => (body ? `<section class="block"><h2>${title}</h2>${body}</section>` : "");
+$("#ground").innerHTML =
+  block("Summary", S.about ? `<p class="lead">${prose(S.about.lead)}</p><p class="detail">${prose(S.about.detail)}</p>` : "")
+  + block("Roles", S.experience?.length ? `<ul class="roles">${each(S.experience.slice(0, 4), (x) =>
+    `<li><h3>${esc(x.role)}</h3>${meta(x.org)}${meta([x.start, x.end].filter(Boolean).join(" to "))}</li>`)}</ul><p><a href="#experience">Full experience</a></p>` : "")
+  // Contact is left out: its links are already at the top of this page.
+  + block("Contents", `<nav aria-label="Sections"><ul class="contents">${each(ids.filter((id) => id !== "contact"), (id) =>
+    `<li><a href="#${id}"><strong>${VIEWS[id][0]}</strong><span>${esc(S.contents?.[id])}</span></a></li>`)}</ul></nav>`);
 
-fill("experience-list", S.experience, (x) => {
-  const live = /present/i.test(x.end);
-  return `<li>
-    <div class="when"><p>uptime: ${esc(x.start)} to ${esc(x.end)}</p><p class="state ${live ? "on" : ""}">${live ? "running" : "stopped"}</p><code>${rid("i", x.role + x.org)}</code></div>
-    <div><h3>${esc(x.role)}</h3>
-      <p class="org">${esc(x.org)}${x.location ? " · " + esc(x.location) : ""}</p>
-      <ul class="points">${(x.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-      ${tags(x.tags)}</div>
-  </li>`;
-});
+/* ---------- gentle motion on scroll: things settle once, as they come into view ---------- */
 
-fill("competitions-list", S.competitions, (c) => `<li>
-    <p class="result">${flaps(c.result)}</p>
-    <div><h3>${esc(c.name)}</h3>
-      <p class="org"><time>${esc(c.date)}</time> · ${esc(c.role)}</p>
-      ${c.details ? `<p>${esc(c.details)}</p>` : ""}</div>
-  </li>`);
-
-const project = (p) => `<article>
-    <h4>${esc(p.name)}</h4>
-    <p class="meta"><span class="state on">deployed</span> <code>${rid("svc", p.name)}</code></p>
-    <p>${esc(p.description)}</p>
-    ${tags(p.tags)}
-    ${p.pdf || p.repo || p.demo ? `<p class="links">${p.pdf ? `<a class="btn" href="${esc(p.pdf)}" target="_blank" rel="noopener">Read paper (PDF)</a>` : ""}${link(p.repo, "source", "btn")}${link(p.demo, "live demo", "btn")}</p>` : ""}
-  </article>`;
-for (const c of ["network", "papers", "personal"]) fill(`projects-${c}`, (S.projects || []).filter((p) => p.category === c), project);
-
-const row = (when, body) => `<li><span class="when">${esc(when)}</span><div>${body}</div></li>`;
-fill("education-list", S.education, (e) => row(e.when, `<strong>${esc(e.degree)}</strong><p>${esc(e.school)}</p>${e.note ? `<p>${esc(e.note)}</p>` : ""}`));
-fill("cert-list", S.certifications, (c) => row(c.year, `<strong>${esc(c.name)}</strong>`));
-fill("honors-list", S.honors, (h) => row(h.year, `<strong>${esc(h.name)}</strong>`));
-fill("coursework-list", S.coursework, (t) => `<li><strong>${esc(t.term)}</strong><ul>${(t.courses || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></li>`);
-fill("contact-list", S.contact, (c) => `<li><span class="verb">GET</span> <code>/${esc(c.label)}</code>${link(c.href, c.text)}</li>`);
-
-/* ---------- the same content as Terraform ---------- */
-
-const str = (s) => `<span class="s">"${esc(String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/([$%])\{/g, "$1$1{"))}"</span>`;
-const list = (items) => `[${items.map(str).join(", ")}]`;
-const block = (type, name, item) => {
-  const attrs = Object.entries(item).filter(([, v]) => v?.length);
-  const pad = Math.max(...attrs.map(([k]) => k.length));
-  return `<span class="k">resource</span> ${str(type)} ${str(slug(name))} {\n${attrs
-    .map(([k, v]) => `  ${k.padEnd(pad)} = ${!Array.isArray(v) ? str(v) : v.join("").length < 60 ? list(v) : `[\n${v.map((x) => `    ${str(x)},\n`).join("")}  ]`}`)
-    .join("\n")}\n}`;
-};
-const statements = Object.entries(S.skills || {});
-$("#skills-list").innerHTML = statements.map(([sid, items]) => `<div class="group"><h3>${esc(sid)}</h3>${tags(items)}</div>`).join("");
-
-const buckets = [["education", S.education, "degree"], ["certifications", S.certifications, "name"], ["honors", S.honors, "name"], ["coursework", S.coursework, "term"]].filter(([, l]) => l?.length);
-const SOURCES = {
-  experience: () => S.experience.map((x) => block("instance", x.role, x)),
-  competitions: () => S.competitions.map((x) => block("securityhub_finding", x.name, x)),
-  projects: () => S.projects.map((x) => block("ecs_service", x.name, x)),
-  skills: () => statements.map(([sid, items]) => block("iam_policy", sid, { effect: "Allow", actions: items })),
-  education: () => buckets.flatMap(([b, l, key]) => l.map((x) => block("s3_object", x[key], { bucket: b, ...x }))),
-  contact: () => S.contact.map((x) => block("api_gateway_route", x.label, x)),
-};
-const COUNTS = {
-  experience: S.experience?.length, competitions: S.competitions?.length, projects: S.projects?.length,
-  skills: statements.length, education: buckets.length, contact: S.contact?.length,
-};
-
-/* ---------- sections ---------- */
-
-const views = $$(".view").filter((v) => COUNTS[v.id] || (v.remove(), $(`.topbar a[href="#${v.id}"]`).remove()));
-const total = views.reduce((n, v) => n + COUNTS[v.id], 0);
-const labelOf = (v) => $("h2", v).dataset.label || $("h2", v).dataset.text;
-views.forEach((v) => ($("h2", v).dataset.text = $("h2", v).textContent));
-const cells = Math.max(...views.map((v) => labelOf(v).length));
-$("main").style.setProperty("--cells", cells);
-const count = (v) => `${COUNTS[v.id]} ${v.dataset.unit}${COUNTS[v.id] === 1 ? "" : "s"}`;
-const entry = (v) => `<a class="row" href="#${v.id}">
-    <span class="label" data-text="${esc(labelOf(v).toUpperCase())}">${flaps(labelOf(v), cells)}</span>
-    <span class="addr"><span>${esc(v.dataset.service)}</span> <code>${esc(v.dataset.type)}.${v.id}</code></span>
-    <span class="count"><span class="known">${count(v)}</span><span class="unknown" aria-hidden="true">(known after apply)</span></span>
-  </a>`;
-$("#rows").innerHTML = views.map((v) => `<li>${entry(v)}</li>`).join("");
-
-views.forEach((v, i) => {
-  const h2 = $("h2", v);
-  const full = h2.dataset.text;
-  const label = labelOf(v);
-  h2.tabIndex = -1;
-  h2.innerHTML = flaps(label, cells).replace(/<span class="sr">.*?<\/span>/, `<span class="sr">${esc(full)}</span>`);
-  const source = SOURCES[v.id];
-  h2.insertAdjacentHTML("afterend", `<div class="caption">
-      <p>${full === label ? "" : `<strong>${esc(full)}</strong>`}<span>${esc(v.dataset.path)}</span></p>
-      ${source ? `<button type="button" class="btn swap" aria-pressed="false">View as Terraform</button>` : ""}
-    </div>`);
-  v.insertAdjacentHTML("beforeend", `<div class="next board">${entry(views[(i + 1) % views.length])}</div>`);
-  $(".swap", v)?.addEventListener("click", (e) => {
-    const on = v.classList.toggle("as-code");
-    e.target.setAttribute("aria-pressed", on);
-    e.target.textContent = on ? "View as page" : "View as Terraform";
-    if (!$(".source", v)) $(".caption", v).insertAdjacentHTML("afterend", `<pre class="source" tabindex="0" aria-label="${esc(full)} as Terraform">${source().join("\n\n")}</pre>`);
+const seen = new IntersectionObserver((entries) => {
+  entries.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
+    seen.unobserve(target);
+    target.style.setProperty("--late", `${i * 80}ms`); // neighbours that arrive together follow each other
+    target.classList.add("in");
+    $$(".result", target).forEach((r) => sweep(r, { delay: 150 }));
   });
+}, { rootMargin: "0px 0px -8% 0px" });
+// Without this call everything is simply visible, so nothing can stay hidden by accident.
+const watch = (els) => calm.matches || els.forEach((el) => (el.classList.add("rise"), seen.observe(el)));
+watch($$(".block, .block > :not(h2, nav, .roles), .roles li, .contents li"));
+
+/* ---------- navigation: one view at a time, addressed by hash ---------- */
+
+history.scrollRestoration = "manual"; // show() decides, or the browser would fight it
+let current;
+let homeScroll = 0; // Back returns to the spot on the front page you left from
+function show(id, focus) {
+  if (id && !current) homeScroll = scrollY;
+  current = id;
+  const view = $("#view");
+  $("#home").hidden = !!id;
+  view.hidden = $("#bar").hidden = !id;
+  document.body.dataset.view = id || "";
+  document.title = id ? `${VIEWS[id][0]} · ${S.name}` : `${S.name} · ${S.title}`;
+  $$("#nav a").forEach((a) => (a.hash === `#${id}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  $(".mark")?.remove();
+  if (id) $("#nav [aria-current]").insertAdjacentHTML("beforeend", `<i class="mark"></i>`);
+  if (id) {
+    const [title, body] = VIEWS[id];
+    view.innerHTML = `<h2 tabindex="-1" data-text="${title.toUpperCase()}">${flaps(title)}</h2><div class="panel">${body}</div>`;
+    sweep($("h2", view));
+    watch($$(".row", view));
+  } else $$(".word").forEach((w, i) => sweep(w, { delay: i * 200 }));
+  scrollTo({ top: id || location.hash === "#top" ? 0 : homeScroll, behavior: "instant" });
+  if (focus) $(id ? "#view h2" : "h1").focus({ preventScroll: true });
+}
+const wanted = () => ids.find((id) => `#${id}` === location.hash);
+addEventListener("hashchange", () => {
+  const id = wanted();
+  if (id === current) return;
+  document.startViewTransition && !calm.matches ? document.startViewTransition(() => show(id, true)) : show(id, true);
 });
-
-/* ---------- navigation: one view at a time, the opened row becomes the heading ---------- */
-
-let current = null;
-const viewFor = (hash) => views.find((v) => `#${v.id}` === hash) || null;
-function show(view, focus) {
-  $("#home").hidden = !!view;
-  views.forEach((v) => (v.hidden = v !== view));
-  $$(".topbar a").forEach((a) => (view && a.hash === `#${view.id}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  document.body.classList.toggle("inside", !!view);
-  current = view;
-  scrollTo({ top: 0, behavior: "instant" });
-  if (focus) (view ? $("h2", view) : $("#name")).focus({ preventScroll: true });
-}
-async function route() {
-  const from = current;
-  const to = viewFor(location.hash);
-  if (from === to) return;
-  Sky.fly(to ? 5 : -5);
-  const boardOf = (view, target) => (view ? $("h2 .flaps", view) : $(`#rows a[href="#${target.id}"] .flaps`));
-  if (!document.startViewTransition || calm.matches) show(to, true);
-  else {
-    const old = from && to ? $(`.next a[href="#${to.id}"] .flaps`, from) : boardOf(from, to);
-    const opened = old && old.getBoundingClientRect().top < innerHeight && old;
-    opened && (opened.style.viewTransitionName = "opened");
-    let fresh;
-    const vt = document.startViewTransition(() => {
-      opened && (opened.style.viewTransitionName = "");
-      show(to, true);
-      if (opened) (fresh = boardOf(to, from)).style.viewTransitionName = "opened";
-    });
-    await vt.finished.catch(() => {});
-    fresh && (fresh.style.viewTransitionName = "");
-  }
-  if (!to && !current && home.classList.contains("gone")) apply(); // never come home to an empty board
-  if (to && current === to) $$(".result", to).forEach((r, i) => ((r.dataset.text = $(".sr", r).textContent.toUpperCase()), sweep(r, { delay: i * 120 })));
-}
-addEventListener("hashchange", route);
-addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 8), { passive: true });
-
-/* ---------- terraform plan / apply / destroy ---------- */
-
-const home = $("#home");
-const out = $("#out");
-const say = (html) => (out.innerHTML = html);
-let run = 0;
-const boards = () => [...$$(".word").map((el, i) => [el, words[i].toUpperCase(), i * 90]), ...$$("#rows .label").map((el, i) => [el, el.dataset.text, 260 + i * 110])];
-async function apply() {
-  const id = ++run;
-  home.classList.remove("gone");
-  home.classList.add("pending");
-  say(`Plan: <span class="add">${total} to add</span>, 0 to change, 0 to destroy.`);
-  Sky.cover(1);
-  Sky.fly(6);
-  const done = boards().map(async ([el, text, delay]) => {
-    await sweep(el, { text, delay });
-    if (id === run) el.closest(".row")?.classList.add("up");
-  });
-  await Promise.all(done);
-  if (id !== run) return;
-  home.classList.remove("pending");
-  $$("#rows .row").forEach((r) => r.classList.remove("up"));
-  say(`<span class="add">Apply complete! Resources: ${total} added, 0 changed, 0 destroyed.</span>`);
-}
-async function destroy() {
-  const id = ++run;
-  home.classList.add("pending", "gone");
-  say(`Plan: 0 to add, 0 to change, <span class="cut">${total} to destroy</span>.`);
-  Sky.cover(0);
-  await Promise.all(boards().map(([el, , delay]) => sweep(el, { text: "", delay, steps: 2 })));
-  if (id === run) say(`<span class="cut">Destroy complete! Resources: ${total} destroyed.</span> Run apply to bring everything back.`);
-}
-const IDEAS = [
-  ["plan", "show what would change"],
-  ["apply", "build the board"],
-  ["destroy", "tear it all down"],
-  ["state list", "list every section"],
-  [`state show ${views[0].id}`, "open a section, any name works"],
-  ["output", "resume and contact links"],
-];
-const COMMANDS = {
-  apply, destroy,
-  plan: () => {
-    const up = !home.classList.contains("gone");
-    say(up ? "No changes. Your infrastructure matches the configuration."
-      : `${views.map((v) => `<span class="add">+</span> ${v.dataset.type}.${v.id}`).join("\n")}\nPlan: <span class="add">${total} to add</span>, 0 to change, 0 to destroy.`);
-  },
-  "state list": () => say(views.map((v) => `${v.dataset.type}.${v.id}`).join("\n")),
-  output: () => say(`resume   = ${link(S.resumeUrl, S.resumeUrl)}\n${(S.contact || []).map((c) => `${esc(c.label).padEnd(8)} = ${link(c.href, c.text)}`).join("\n")}`),
-  help: () => say(IDEAS.map(([cmd, what]) => `${cmd.padEnd(22)} ${what}`).join("\n")),
-};
-const exec = (text) => {
-  const cmd = text.trim().toLowerCase().replace(/^terraform\s+/, "").replace(/\s+/g, " ") || "help";
-  const target = cmd.match(/^state show (?:\w+\.)?(\w+)$/);
-  if (target && viewFor(`#${target[1]}`)) location.hash = target[1];
-  else if (Object.hasOwn(COMMANDS, cmd)) COMMANDS[cmd]();
-  else say(`Terraform has no command named "${esc(cmd)}". Type help to see the commands.`);
-};
-const cmd = $("#cmd");
-const ideas = $("#ideas");
-ideas.innerHTML = IDEAS.map(([c, what]) => `<li><button type="button" data-cmd="${c}"><code>${c}</code><span>${what}</span></button></li>`).join("");
-const openIdeas = (on) => {
-  if (on && !ideas.classList.contains("open")) ideas.scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
-  ideas.classList.toggle("open", on);
-};
-cmd.addEventListener("focus", () => openIdeas(true));
-cmd.addEventListener("click", () => openIdeas(true));
-cmd.addEventListener("input", () => openIdeas(true));
-$(".field").addEventListener("focusout", (e) => $(".field").contains(e.relatedTarget) || openIdeas(false));
-$(".field").addEventListener("keydown", (e) => {
-  if (e.key === "Escape") return cmd.focus(), openIdeas(false);
-  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-  if (!step || !ideas.classList.contains("open")) return;
-  e.preventDefault();
-  const stops = [cmd, ...$$("button", ideas)];
-  stops[(stops.indexOf(document.activeElement) + step + stops.length) % stops.length].focus();
-});
-ideas.addEventListener("mousedown", (e) => e.preventDefault()); // Safari does not focus buttons, so keep focus in the field until the click lands
-$("#cli").addEventListener("submit", (e) => {
-  e.preventDefault();
-  exec(cmd.value);
-  cmd.value = "";
-  openIdeas(false);
-});
-$$("[data-cmd]").forEach((b) => b.addEventListener("click", () => {
-  if (ideas.contains(b)) cmd.focus(), openIdeas(false);
-  exec(b.dataset.cmd);
-}));
-
-/* ---------- start ---------- */
-
-show(viewFor(location.hash));
-if (current) Sky.cover(1);
-else apply();
+show(wanted());

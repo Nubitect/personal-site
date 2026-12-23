@@ -16,7 +16,7 @@ William Zahradnik's personal portfolio. It presents experience, cyber competitio
 
 ## Positioning
 
-A cybersecurity operations student whose site is itself organised like the thing he works on: cloud infrastructure, declared as code.
+A cybersecurity operations student focused on cloud infrastructure and security, presented plainly enough to judge in seconds.
 
 ## Capabilities and Constraints
 
@@ -24,11 +24,12 @@ A cybersecurity operations student whose site is itself organised like the thing
 - All site content lives in `content.js`; the owner edits only that file. Empty fields and lists hide their section.
 - Sections are separate views, one on screen at a time, addressed by URL hash (`#experience`, `#competitions`, `#projects`, `#skills`, `#education`, `#contact`). Existing hash links keep working.
 - Must work on any static host and when `index.html` is opened directly from disk.
-- The site is not actually provisioned by Terraform; Terraform ideas are presentation, and must not be stated as a claim about hosting.
 
 ## Brand Commitments
 
-- Cloud infrastructure is the governing theme, extended with infrastructure-as-code ideas such as Terraform (owner's request).
+- A light cloud and weather theme that stays technical, calm and still. No Terraform or infrastructure-as-code styling, and no realistic clouds (owner's request, December 2026).
+- The split-flap letter animation stays.
+- The dome logo is the home page picture; the name and small logo appear in the tab bar only, never at the top of the home page (owner's request).
 - Geodesic dome logo in `logo.svg`.
 - Reference sites named by the owner for how dynamic a portfolio can be: Umbra Studio (umbrastudio.world), Juicylads, Louver, Studio HRSE.
 - All existing content is kept.
@@ -43,5 +44,5 @@ A cybersecurity operations student whose site is itself organised like the thing
 ## Product Principles
 
 - Facts first: animation never stands between a recruiter and the resume, a role or an email address.
-- The infrastructure metaphor organises real content; it never adds invented facts.
+- Simple beats clever: no decoration that competes with the content, and no invented server details.
 - Content stays editable in one file by someone who does not touch the rendering code.

@@ -3,9 +3,22 @@
 window.SITE = {
   name: "William Zahradnik",
   title: "Cybersecurity Operations Student",
-  region: "home-01",
   summary:
-    "Student focused on cloud infrastructure and security. I build things, break things in competitions, and write it all down.",
+    "Penn State Cybersecurity Operations Student focused on cloud infrastructure and cryptography.",
+  // The front page Summary. Link words with [text](address); "#projects" and the like open a tab.
+  about: {
+    lead: "Penn State cybersecurity student who builds and automates the workshop infrastructure that 50+ CCSO members train on.",
+    detail:
+      "B.S. in Cybersecurity Analytics and Operations (3.92 GPA) with minors in Economics and Politics & Public Policy, and a Learning Assistant for Cyber 100 in Fall 2026. CompTIA Security+ certified. I ran the core router for my team at the [NCAE Cyber Games](#competitions), simulated an [8-router campus network](#projects), and wrote a [risk assessment](papers/aliquippa-risk-assessment.pdf) of the 2023 attack on Aliquippa's water authority.",
+  },
+  // One line per tab for the front page Contents
+  contents: {
+    experience: "Cloud Systems Administrator for CCSO, Learning Assistant for Cyber 100 at Penn State, and lead internships in consulting and software development.",
+    competitions: "6th of 12 at the NCAE Cyber Games and 16th of 100 at the Department of Energy CyberForce Competition.",
+    projects: "Automated workshop infrastructure for CCSO, a simulated campus network, and papers on critical infrastructure and healthcare security.",
+    skills: "Security, infrastructure, networking, languages and professional skills.",
+    education: "B.S. in Cybersecurity Analytics and Operations at Penn State, 3.92 GPA, with certifications, honors and coursework.",
+  },
   resumeUrl: "William_Zahradnik_Resume.pdf", // drop your PDF next to index.html to show the download button
 
   experience: [
@@ -123,14 +136,13 @@ window.SITE = {
     {
       name: "personal-site",
       category: "personal",
-      description: "This site: a static portfolio themed as a cloud architecture console.",
+      description: "This site: a static portfolio.",
       tags: ["HTML", "CSS", "JavaScript"],
       repo: "https://github.com/Nubitect/personal-site",
       demo: "",
     },
   ],
 
-  // Rendered as an IAM-style policy: each key becomes one statement.
   skills: {
     Security: ["Elastic SIEM", "Incident response", "NIST CSF", "Risk assessment", "IAM / SSO", "Security policy"],
     Infrastructure: ["Linux", "Docker", "Kubernetes", "Ansible"],

@@ -2,23 +2,21 @@
 version: 1
 slug: "index-html"
 primary_target: "index.html"
-related_targets: ["style.css","main.js","sky.js"]
+related_targets: ["style.css","main.js","contours.svg"]
 ---
 
 # Portfolio site (all views)
 
-Mode: Experience. Audience: internship recruiters first, technical peers second. Job: judge fit, take the resume, find experience and contact in seconds. Constraints: static files, no build, all content from content.js, one view per hash, all existing content kept (five spelling fixes approved by the owner).
+Mode: Experience. Audience: internship recruiters first, technical peers second. Job: judge fit, take the resume, find experience and contact in seconds. Constraints: static files, no build, all content from content.js, one view per hash, all existing content kept.
 
 ## Direction contract
 
-THESIS: Terraform prints "(known after apply)" until infrastructure is real. Here a split-flap departures board resolves those unknowns into William. Refuses the dark console with cards.
+THESIS: A calm page where only the letters move. Refuses the busy infrastructure console the site used to be.
 
-OWN-WORLD: Drenched daylight sky blue over a volumetric cloud deck; ink flap modules with a split line; cloud-white opaque sheets; one yellow for the primary action; green only for "added" and "running". Archivo for flaps and text, B612 Mono for code. A night palette follows the system dark setting.
+OWN-WORLD: Deep blue ground with faint pressure lines from a weather chart on every view; dark split-flap letters; a dark edge-to-edge ground with ruled rows; a darker tab bar with a gliding white line; white Archivo text; one white button. One palette for everyone.
 
-STORY: The visitor sees the plan apply itself: flaps land, cloud cover forms, counts become real. They download the resume or open a row. Any section can also be read as the HCL that declares it.
+STORY: The name turns into place, the visitor reads one sentence, then takes the resume or opens a section, and the tab bar drops in.
 
-FIRST VIEWPORT: Name in two full-width rows of giant flaps; the summary fills the gap right of WILLIAM; title left and yellow Download resume right on one line below; then the ink board with a route strip, six section rows (flap label, resource address, count) and a terraform command line.
+FIRST VIEWPORT: Name on a single line of flaps across the page; below it the title, summary and Download resume on the left, the logo's dome large on the right, standing on a dark ground whose Summary heading shows above the fold. Contact links sit with the intro. No top bar. Below: Summary, Roles, then Contents, which links to the tabs.
 
-FORM: Split-flap departures board, position 4 of the grounded list. seed:5987aa38a3efc225. Signature: plan, apply and destroy really drive the flaps and the cloud cover. Motion: one left-to-right sweep per apply; the opened row becomes the section heading; the sky moves only on apply, navigation and scroll.
-
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+FORM: Pressure map, chosen by the owner from four sketches. seed: none (pinned). Signature: the split-flap turn, kept at the owner's request. The background is still.

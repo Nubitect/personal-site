@@ -5,113 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio</title>
   <meta name="description" content="Resume, cyber competitions and projects.">
-  <meta name="theme-color" content="#1b4fc4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a1230" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#18439f">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="content.js?v=2" defer></script>
-  <script src="sky.js?v=2" defer></script>
-  <script src="main.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="content.js?v=4" defer></script>
+  <script src="main.js?v=4" defer></script>
 </head>
 <body>
-  <canvas id="sky" aria-hidden="true"></canvas>
-
-  <header class="topbar">
-    <a class="brand" href="#top"><img class="logo" src="logo.svg" alt="" width="56" height="28"><span data-bind="name"></span></a>
-    <nav aria-label="Sections">
-      <a href="#experience">experience</a>
-      <a href="#competitions">competitions</a>
-      <a href="#projects">projects</a>
-      <a href="#skills">skills</a>
-      <a href="#education">education</a>
-    </nav>
-    <a class="btn light" href="#contact">Contact</a>
+  <header class="topbar" id="bar" hidden>
+    <a class="brand" href="#top"><img src="logo.svg" alt="" width="52" height="26"><span data-bind="name"></span></a>
+    <nav id="nav" aria-label="Sections"></nav>
   </header>
 
   <main>
-    <section class="home" id="home">
-      <div class="marquee">
+    <section id="home">
+      <div class="hero">
         <h1 id="name" tabindex="-1"></h1>
-        <p class="summary" data-bind="summary"></p>
-      </div>
-      <div class="lead">
-        <p class="title" data-bind="title"></p>
-        <p class="actions">
-          <a class="btn primary" id="resume-link" href="#">Download resume</a>
-        </p>
-      </div>
-
-      <!-- The site map as a departures board: the request path on top, one Terraform resource per section below. -->
-      <div class="board">
-        <div class="path">
-          <ol aria-label="Request path">
-            <li><small>client</small> You</li>
-            <li><small>edge</small> CDN</li>
-            <li><small>ingress</small> Load balancer</li>
-            <li><small>vpc</small> 10.0.0.0/16</li>
-          </ol>
-          <p>region: <span data-bind="region"></span> / vpc: portfolio / stack: prod</p>
-        </div>
-        <ul class="rows" id="rows"></ul>
-        <form class="cli" id="cli" autocomplete="off">
-          <div class="field">
-            <label for="cmd">$ terraform</label>
-            <input id="cmd" name="cmd" type="text" placeholder="type a command" autocapitalize="none" spellcheck="false" enterkeyhint="go">
-            <ul class="ideas" id="ideas" aria-label="Commands you can run"></ul>
+        <div class="scene">
+          <div class="intro">
+            <p class="title" data-bind="title"></p>
+            <p class="summary" data-bind="summary"></p>
+            <ul class="reach-list" id="reach" aria-label="Contact"></ul>
+            <a class="btn" id="resume-link" href="#">Download resume</a>
           </div>
-          <span class="quick">
-            <button type="button" data-cmd="plan">plan</button>
-            <button type="button" data-cmd="apply">apply</button>
-            <button type="button" data-cmd="destroy">destroy</button>
-          </span>
-        </form>
-        <pre class="out" id="out" role="status"></pre>
+          <!-- the logo, drawn large and standing on the ground below -->
+          <svg class="dome" viewBox="17 45 86 43" aria-hidden="true">
+          <path class="solid" d="M18 88A42 42 0 0 1 102 88Z"/>
+          <g class="facets"><path opacity="0.16" d="M18 88L23.6 67L36.9 88Z"/><path opacity="0.16" d="M23.6 67L36.9 88L43.7 71.7Z"/><path opacity="0.19" d="M23.6 67L39 51.6L43.7 71.7Z"/><path opacity="0.19" d="M39 51.6L43.7 71.7L60 46Z"/><path opacity="0.17" d="M43.7 71.7L60 46L60 64.9Z"/><path opacity="0.14" d="M43.7 71.7L60 64.9L60 88Z"/><path opacity="0.13" d="M36.9 88L43.7 71.7L60 88Z"/><path opacity="0.17" d="M60 46L60 64.9L81 51.6Z"/><path opacity="0.15" d="M60 64.9L76.3 71.7L81 51.6Z"/><path opacity="0.13" d="M60 64.9L60 88L76.3 71.7Z"/><path opacity="0.1" d="M60 88L76.3 71.7L83.1 88Z"/><path opacity="0.13" d="M76.3 71.7L81 51.6L96.4 67Z"/><path opacity="0.08" d="M76.3 71.7L83.1 88L102 88Z"/><path opacity="0.09" d="M76.3 71.7L96.4 67L102 88Z"/></g>
+          <g class="struts"><path pathLength="1" style="--i:0" d="M18 88L23.6 67"/><path pathLength="1" style="--i:1" d="M23.6 67L36.9 88"/><path pathLength="1" style="--i:2" d="M23.6 67L39 51.6"/><path pathLength="1" style="--i:3" d="M23.6 67L43.7 71.7"/><path pathLength="1" style="--i:4" d="M36.9 88L43.7 71.7"/><path pathLength="1" style="--i:5" d="M39 51.6L43.7 71.7"/><path pathLength="1" style="--i:6" d="M39 51.6L60 46"/><path pathLength="1" style="--i:7" d="M43.7 71.7L60 64.9"/><path pathLength="1" style="--i:8" d="M43.7 71.7L60 88"/><path pathLength="1" style="--i:9" d="M43.7 71.7L60 46"/><path pathLength="1" style="--i:10" d="M60 64.9L60 88"/><path pathLength="1" style="--i:11" d="M60 46L60 64.9"/><path pathLength="1" style="--i:12" d="M60 88L76.3 71.7"/><path pathLength="1" style="--i:13" d="M60 64.9L76.3 71.7"/><path pathLength="1" style="--i:14" d="M60 46L81 51.6"/><path pathLength="1" style="--i:15" d="M60 64.9L81 51.6"/><path pathLength="1" style="--i:16" d="M76.3 71.7L81 51.6"/><path pathLength="1" style="--i:17" d="M76.3 71.7L83.1 88"/><path pathLength="1" style="--i:18" d="M76.3 71.7L96.4 67"/><path pathLength="1" style="--i:19" d="M81 51.6L96.4 67"/><path pathLength="1" style="--i:20" d="M76.3 71.7L102 88"/><path pathLength="1" style="--i:21" d="M96.4 67L102 88"/><path pathLength="1" style="--i:0" d="M18 88A42 42 0 0 1 102 88"/></g>
+        </svg>
+        </div>
       </div>
+      <div class="ground" id="ground"></div>
     </section>
-
-    <section id="experience" class="view" data-type="instance" data-service="compute" data-path="compute / instances" data-unit="role" hidden>
-      <h2>Experience</h2>
-      <div class="sheet"><ol class="roles" id="experience-list"></ol></div>
-    </section>
-
-    <section id="competitions" class="view" data-type="securityhub_finding" data-service="security hub" data-path="security hub / event log" data-unit="event" hidden>
-      <h2 data-label="Competitions">Cyber competitions</h2>
-      <div class="sheet"><ol class="events" id="competitions-list"></ol></div>
-    </section>
-
-    <section id="projects" class="view" data-type="ecs_service" data-service="containers" data-path="containers / deployments" data-unit="service" hidden>
-      <h2>Projects</h2>
-      <div class="sheet">
-        <div class="group"><h3>Network Design</h3><div class="services" id="projects-network"></div></div>
-        <div class="group"><h3>Side Projects</h3><div class="services" id="projects-personal"></div></div>
-        <div class="group"><h3>Research and Proposals</h3><div class="services" id="projects-papers"></div></div>
-      </div>
-    </section>
-
-    <section id="skills" class="view" data-type="iam_policy" data-service="iam" data-path="iam / policies / skills-policy" data-unit="statement" hidden>
-      <h2>Skills</h2>
-      <div class="sheet" id="skills-list"></div>
-    </section>
-
-    <section id="education" class="view" data-type="s3_bucket" data-service="object storage" data-path="object storage / buckets" data-unit="bucket" hidden>
-      <h2 data-label="Education">Education &amp; certifications</h2>
-      <div class="sheet buckets">
-        <div class="bucket degrees"><h3>Education</h3><ul id="education-list"></ul></div>
-        <div class="bucket"><h3>Certifications</h3><ul id="cert-list"></ul></div>
-        <div class="bucket"><h3>Honors and awards</h3><ul id="honors-list"></ul></div>
-        <div class="bucket terms"><h3>Coursework</h3><ul id="coursework-list"></ul></div>
-      </div>
-    </section>
-
-    <section id="contact" class="view" data-type="api_gateway_route" data-service="api gateway" data-path="api gateway / routes" data-unit="route" hidden>
-      <h2>Contact</h2>
-      <ul class="routes" id="contact-list"></ul>
-    </section>
+    <section id="view" hidden></section>
   </main>
 
-  <footer class="foot">
-    <span>&copy; <span id="year"></span> <span data-bind="name"></span></span>
-    <span>last deploy: <span id="deployed"></span></span>
-  </footer>
+  <footer>&copy; <span id="year"></span> <span data-bind="name"></span></footer>
 </body>
 </html>
