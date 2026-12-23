@@ -66,7 +66,7 @@ window.SITE = {
       name: "NCAE Cyber Games",
       date: "2026-2",
       result: "6th / 12",
-      role: "Infrasturcture Specialist",
+      role: "Infrastructure Specialist",
       details: "Coordinated with teammates to triage and prioritize defense efforts across the infrastructure, owning the core router that enabled all machine scoring and external network access for the team. Applied router configuration skills in CentOS and MikroTik, including static IP setup, port-forwarding, and firewall rules, to maintain team infrastructure stability under active red-team pressure.",
     },
     {
@@ -169,9 +169,9 @@ window.SITE = {
 
   // One entry per term, e.g. { term: "Fall 2025", courses: ["CYBER 100: Intro to Cybersecurity", "IST 140: Intro to Programming"] }
   coursework: [
-    { term: "Fall 2026", courses: ["CYBER 262: Cyper-Defense Studio", "ECON 104: Introductory Macroeconomic Analysis and Policy", "IST 210: Organization of Data", "IST 220: Networking and Telecomunications"]},
+    { term: "Fall 2026", courses: ["CYBER 262: Cyber-Defense Studio", "ECON 104: Introductory Macroeconomic Analysis and Policy", "IST 210: Organization of Data", "IST 220: Networking and Telecommunications"]},
     { term: "Spring 2026", courses: ["ECON 302: Intermediate Microeconomic Analysis", "ENGL 15: Rhetoric and Composition", "IST 242: Intermediate and Object Oriented Application Development", "PLSC 1: American Politics", "STAT 200: Elementary Statistics"]},
-    { term: "Fall 2025", courses: ["CAS 100A: Effective Speach", "CYBER 100: Computer Systems Literacy", "ECON 102: Introductory Microeconomic Analysis and Policy", "IST 140: Introduction to Application Development", "SRA 111: Introduction to Securtity and Risk Analysis"]},
+    { term: "Fall 2025", courses: ["CAS 100A: Effective Speech", "CYBER 100: Computer Systems Literacy", "ECON 102: Introductory Microeconomic Analysis and Policy", "IST 140: Introduction to Application Development", "SRA 111: Introduction to Security and Risk Analysis"]},
   ],
 
   contact: [
