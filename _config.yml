@@ -1,0 +1,2 @@
+# GitHub Pages: repo notes that should not be served as pages
+exclude: [README.md, PRODUCT.md, DESIGN.md]
