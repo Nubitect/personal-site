@@ -119,18 +119,16 @@ const block = (type, name, item) => {
     .join("\n")}\n}`;
 };
 const statements = Object.entries(S.skills || {});
-if (statements.length)
-  $("#skills-policy").innerHTML = `<p><span class="k">data</span> ${str("aws_iam_policy_document")} ${str("skills")} {</p>${statements
-    .map(([sid, items]) => `<div class="statement"><p>statement {</p><p>sid &nbsp; &nbsp; = ${str(sid)}</p><p>effect &nbsp;= ${str("Allow")}</p><p class="acts">actions = [</p><ul>${items.map((i) => `<li>${str(i)},</li>`).join("")}</ul><p>]</p><p>}</p></div>`)
-    .join("")}<p>}</p>`;
+$("#skills-list").innerHTML = statements.map(([sid, items]) => `<div class="group"><h3>${esc(sid)}</h3>${tags(items)}</div>`).join("");
 
 const buckets = [["education", S.education, "degree"], ["certifications", S.certifications, "name"], ["honors", S.honors, "name"], ["coursework", S.coursework, "term"]].filter(([, l]) => l?.length);
 const SOURCES = {
-  experience: () => S.experience.map((x) => block("aws_instance", x.role, x)),
-  competitions: () => S.competitions.map((x) => block("aws_securityhub_finding", x.name, x)),
-  projects: () => S.projects.map((x) => block("aws_ecs_service", x.name, x)),
-  education: () => buckets.flatMap(([b, l, key]) => l.map((x) => block("aws_s3_object", x[key], { bucket: b, ...x }))),
-  contact: () => S.contact.map((x) => block("aws_api_gateway_route", x.label, x)),
+  experience: () => S.experience.map((x) => block("instance", x.role, x)),
+  competitions: () => S.competitions.map((x) => block("securityhub_finding", x.name, x)),
+  projects: () => S.projects.map((x) => block("ecs_service", x.name, x)),
+  skills: () => statements.map(([sid, items]) => block("iam_policy", sid, { effect: "Allow", actions: items })),
+  education: () => buckets.flatMap(([b, l, key]) => l.map((x) => block("s3_object", x[key], { bucket: b, ...x }))),
+  contact: () => S.contact.map((x) => block("api_gateway_route", x.label, x)),
 };
 const COUNTS = {
   experience: S.experience?.length, competitions: S.competitions?.length, projects: S.projects?.length,
@@ -139,7 +137,7 @@ const COUNTS = {
 
 /* ---------- sections ---------- */
 
-const views = $$(".view").filter((v) => COUNTS[v.id] || (v.remove(), $(`nav a[href="#${v.id}"]`).remove()));
+const views = $$(".view").filter((v) => COUNTS[v.id] || (v.remove(), $(`.topbar a[href="#${v.id}"]`).remove()));
 const total = views.reduce((n, v) => n + COUNTS[v.id], 0);
 const labelOf = (v) => $("h2", v).dataset.label || $("h2", v).dataset.text;
 views.forEach((v) => ($("h2", v).dataset.text = $("h2", v).textContent));
@@ -180,7 +178,7 @@ const viewFor = (hash) => views.find((v) => `#${v.id}` === hash) || null;
 function show(view, focus) {
   $("#home").hidden = !!view;
   views.forEach((v) => (v.hidden = v !== view));
-  $$("nav a").forEach((a) => (view && a.hash === `#${view.id}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  $$(".topbar a").forEach((a) => (view && a.hash === `#${view.id}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   document.body.classList.toggle("inside", !!view);
   current = view;
   scrollTo({ top: 0, behavior: "instant" });
@@ -217,15 +215,11 @@ addEventListener("scroll", () => document.body.classList.toggle("scrolled", scro
 const home = $("#home");
 const out = $("#out");
 const say = (html) => (out.innerHTML = html);
-const live = $("#status").textContent;
-const status = (up) => (($("#status").textContent = up ? live : "Nothing deployed"), document.body.classList.toggle("down", !up));
 let run = 0;
 const boards = () => [...$$(".word").map((el, i) => [el, words[i].toUpperCase(), i * 90]), ...$$("#rows .label").map((el, i) => [el, el.dataset.text, 260 + i * 110])];
 async function apply() {
   const id = ++run;
-  $("#cmd").placeholder = "apply"; // the prompt always names the command whose output shows below it
   home.classList.remove("gone");
-  status(true);
   home.classList.add("pending");
   say(`Plan: <span class="add">${total} to add</span>, 0 to change, 0 to destroy.`);
   Sky.cover(1);
@@ -243,12 +237,19 @@ async function apply() {
 async function destroy() {
   const id = ++run;
   home.classList.add("pending", "gone");
-  status(false);
   say(`Plan: 0 to add, 0 to change, <span class="cut">${total} to destroy</span>.`);
   Sky.cover(0);
   await Promise.all(boards().map(([el, , delay]) => sweep(el, { text: "", delay, steps: 2 })));
   if (id === run) say(`<span class="cut">Destroy complete! Resources: ${total} destroyed.</span> Run apply to bring everything back.`);
 }
+const IDEAS = [
+  ["plan", "show what would change"],
+  ["apply", "build the board"],
+  ["destroy", "tear it all down"],
+  ["state list", "list every section"],
+  [`state show ${views[0].id}`, "open a section, any name works"],
+  ["output", "resume and contact links"],
+];
 const COMMANDS = {
   apply, destroy,
   plan: () => {
@@ -258,21 +259,45 @@ const COMMANDS = {
   },
   "state list": () => say(views.map((v) => `${v.dataset.type}.${v.id}`).join("\n")),
   output: () => say(`resume   = ${link(S.resumeUrl, S.resumeUrl)}\n${(S.contact || []).map((c) => `${esc(c.label).padEnd(8)} = ${link(c.href, c.text)}`).join("\n")}`),
-  help: () => say(`plan             show what would change\napply            build the board\ndestroy          tear it down\nstate list       list every section\nstate show NAME  open a section, e.g. state show ${views[0].id}\noutput           resume and contact links`),
+  help: () => say(IDEAS.map(([cmd, what]) => `${cmd.padEnd(22)} ${what}`).join("\n")),
 };
 const exec = (text) => {
   const cmd = text.trim().toLowerCase().replace(/^terraform\s+/, "").replace(/\s+/g, " ") || "help";
   const target = cmd.match(/^state show (?:\w+\.)?(\w+)$/);
   if (target && viewFor(`#${target[1]}`)) location.hash = target[1];
-  else if (Object.hasOwn(COMMANDS, cmd)) (($("#cmd").placeholder = cmd), COMMANDS[cmd]());
-  else ($("#cmd").placeholder = cmd), say(`Terraform has no command named "${esc(cmd)}". Type help to see the commands.`);
+  else if (Object.hasOwn(COMMANDS, cmd)) COMMANDS[cmd]();
+  else say(`Terraform has no command named "${esc(cmd)}". Type help to see the commands.`);
 };
+const cmd = $("#cmd");
+const ideas = $("#ideas");
+ideas.innerHTML = IDEAS.map(([c, what]) => `<li><button type="button" data-cmd="${c}"><code>${c}</code><span>${what}</span></button></li>`).join("");
+const openIdeas = (on) => {
+  if (on && !ideas.classList.contains("open")) ideas.scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
+  ideas.classList.toggle("open", on);
+};
+cmd.addEventListener("focus", () => openIdeas(true));
+cmd.addEventListener("click", () => openIdeas(true));
+cmd.addEventListener("input", () => openIdeas(true));
+$(".field").addEventListener("focusout", (e) => $(".field").contains(e.relatedTarget) || openIdeas(false));
+$(".field").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") return cmd.focus(), openIdeas(false);
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!step || !ideas.classList.contains("open")) return;
+  e.preventDefault();
+  const stops = [cmd, ...$$("button", ideas)];
+  stops[(stops.indexOf(document.activeElement) + step + stops.length) % stops.length].focus();
+});
+ideas.addEventListener("mousedown", (e) => e.preventDefault()); // Safari does not focus buttons, so keep focus in the field until the click lands
 $("#cli").addEventListener("submit", (e) => {
   e.preventDefault();
-  exec(e.target.cmd.value);
-  e.target.cmd.value = "";
+  exec(cmd.value);
+  cmd.value = "";
+  openIdeas(false);
 });
-$$("[data-cmd]").forEach((b) => b.addEventListener("click", () => exec(b.dataset.cmd)));
+$$("[data-cmd]").forEach((b) => b.addEventListener("click", () => {
+  if (ideas.contains(b)) cmd.focus(), openIdeas(false);
+  exec(b.dataset.cmd);
+}));
 
 /* ---------- start ---------- */
 

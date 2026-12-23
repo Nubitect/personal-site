@@ -26,7 +26,7 @@ window.SITE = {
       org: "Penn State, College of IST",
       location: "University Park, PA",
       start: "Aug 2026",
-      end: "Present",
+      end: "Dec 2026",
       bullets: [
         "Support instruction for an introductory cybersecurity course covering security principles, networking and systems fundamentals.",
         "Hold regular office hours to help 90+ students troubleshoot coursework and reinforce lecture material.",
@@ -65,14 +65,14 @@ window.SITE = {
     {
       name: "NCAE Cyber Games",
       date: "2026-2",
-      result: "6th / 12",
+      result: "6th/12",
       role: "Infrastructure Specialist",
       details: "Coordinated with teammates to triage and prioritize defense efforts across the infrastructure, owning the core router that enabled all machine scoring and external network access for the team. Applied router configuration skills in CentOS and MikroTik, including static IP setup, port-forwarding, and firewall rules, to maintain team infrastructure stability under active red-team pressure.",
     },
     {
       name: "Department of Energy CyberForce Competition",
       date: "2025-11",
-      result: "16th / 100",
+      result: "16th/100",
       role: "Incident Response Team Member · Penn State CCSO · Chicago, IL",
       details:
         "Investigated a simulated breach at an oil facility, scoping the incident and setting recovery priorities before drafting client-ready recommendations. Monitored and responded to live attacks on Linux hosts using Elastic SIEM, then compiled findings into a full incident report. Highest finish ever recorded by a CCSO second team.",
@@ -134,8 +134,8 @@ window.SITE = {
   skills: {
     Security: ["Elastic SIEM", "Incident response", "NIST CSF", "Risk assessment", "IAM / SSO", "Security policy"],
     Infrastructure: ["Linux", "Docker", "Kubernetes", "Ansible"],
-    Networking: ["Wireshark", "Cisco Packet Tracer", "RIP", "OSPF/BGP (studying)"],
-    Languages: ["Python", "Java", "C", "SQL"],
+    Networking: ["Wireshark", "Cisco Packet Tracer", "OSPF/BGP (studying)"],
+    Languages: ["Python", "SQL"],
     Professional: ["Leadership", "Communication", "Technical writing"],
   },
 

@@ -7,8 +7,12 @@
   const night = matchMedia("(prefers-color-scheme: dark)");
   const noop = { cover() {}, fly() {} };
   window.Sky = noop;
-  const gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power" });
-  if (!gl) return; // the CSS gradient on <html> stays visible
+  // No graphics hardware means no clouds: drawing them on the CPU froze the page for seconds.
+  const gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
+  // Some browsers ignore the flag above, so check the renderer's name too.
+  const info = gl?.getExtension("WEBGL_debug_renderer_info");
+  const renderer = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "";
+  if (!gl || /swiftshader|llvmpipe|softpipe|basic render/i.test(renderer)) return canvas.remove(); // the CSS gradient on <html> stays visible
 
   const VERT = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }";
   const FRAG = `

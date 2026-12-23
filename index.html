@@ -24,9 +24,8 @@
       <a href="#projects">projects</a>
       <a href="#skills">skills</a>
       <a href="#education">education</a>
-      <a href="#contact">contact</a>
     </nav>
-    <span class="status"><span class="dot" aria-hidden="true"></span><span id="status">All systems operational</span></span>
+    <a class="btn light" href="#contact">Contact</a>
   </header>
 
   <main>
@@ -39,7 +38,6 @@
         <p class="title" data-bind="title"></p>
         <p class="actions">
           <a class="btn primary" id="resume-link" href="#">Download resume</a>
-          <a class="btn" href="#contact">Contact</a>
         </p>
       </div>
 
@@ -56,30 +54,32 @@
         </div>
         <ul class="rows" id="rows"></ul>
         <form class="cli" id="cli" autocomplete="off">
-          <label for="cmd">$ terraform</label>
-          <input id="cmd" name="cmd" type="text" placeholder="apply" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+          <div class="field">
+            <label for="cmd">$ terraform</label>
+            <input id="cmd" name="cmd" type="text" placeholder="type a command" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+            <ul class="ideas" id="ideas" aria-label="Commands you can run"></ul>
+          </div>
           <span class="quick">
             <button type="button" data-cmd="plan">plan</button>
             <button type="button" data-cmd="apply">apply</button>
             <button type="button" data-cmd="destroy">destroy</button>
-            <button type="button" data-cmd="help">help</button>
           </span>
         </form>
         <pre class="out" id="out" role="status"></pre>
       </div>
     </section>
 
-    <section id="experience" class="view" data-type="aws_instance" data-service="compute" data-path="compute / instances" data-unit="role" hidden>
+    <section id="experience" class="view" data-type="instance" data-service="compute" data-path="compute / instances" data-unit="role" hidden>
       <h2>Experience</h2>
       <div class="sheet"><ol class="roles" id="experience-list"></ol></div>
     </section>
 
-    <section id="competitions" class="view" data-type="aws_securityhub_finding" data-service="security hub" data-path="security hub / event log" data-unit="event" hidden>
+    <section id="competitions" class="view" data-type="securityhub_finding" data-service="security hub" data-path="security hub / event log" data-unit="event" hidden>
       <h2 data-label="Competitions">Cyber competitions</h2>
       <div class="sheet"><ol class="events" id="competitions-list"></ol></div>
     </section>
 
-    <section id="projects" class="view" data-type="aws_ecs_service" data-service="containers" data-path="containers / deployments" data-unit="service" hidden>
+    <section id="projects" class="view" data-type="ecs_service" data-service="containers" data-path="containers / deployments" data-unit="service" hidden>
       <h2>Projects</h2>
       <div class="sheet">
         <div class="group"><h3>Network Design</h3><div class="services" id="projects-network"></div></div>
@@ -88,22 +88,22 @@
       </div>
     </section>
 
-    <section id="skills" class="view" data-type="aws_iam_policy" data-service="iam" data-path="iam / policies / skills-policy" data-unit="statement" hidden>
+    <section id="skills" class="view" data-type="iam_policy" data-service="iam" data-path="iam / policies / skills-policy" data-unit="statement" hidden>
       <h2>Skills</h2>
-      <div class="policy" id="skills-policy"></div>
+      <div class="sheet" id="skills-list"></div>
     </section>
 
-    <section id="education" class="view" data-type="aws_s3_bucket" data-service="object storage" data-path="object storage / buckets" data-unit="bucket" hidden>
+    <section id="education" class="view" data-type="s3_bucket" data-service="object storage" data-path="object storage / buckets" data-unit="bucket" hidden>
       <h2 data-label="Education">Education &amp; certifications</h2>
       <div class="sheet buckets">
-        <div class="bucket degrees"><h3><span>bucket://</span>education</h3><ul id="education-list"></ul></div>
-        <div class="bucket"><h3><span>bucket://</span>certifications</h3><ul id="cert-list"></ul></div>
-        <div class="bucket"><h3><span>bucket://</span>honors-and-awards</h3><ul id="honors-list"></ul></div>
-        <div class="bucket terms"><h3><span>bucket://</span>coursework</h3><ul id="coursework-list"></ul></div>
+        <div class="bucket degrees"><h3>Education</h3><ul id="education-list"></ul></div>
+        <div class="bucket"><h3>Certifications</h3><ul id="cert-list"></ul></div>
+        <div class="bucket"><h3>Honors and awards</h3><ul id="honors-list"></ul></div>
+        <div class="bucket terms"><h3>Coursework</h3><ul id="coursework-list"></ul></div>
       </div>
     </section>
 
-    <section id="contact" class="view" data-type="aws_api_gateway_route" data-service="api gateway" data-path="api gateway / routes" data-unit="route" hidden>
+    <section id="contact" class="view" data-type="api_gateway_route" data-service="api gateway" data-path="api gateway / routes" data-unit="route" hidden>
       <h2>Contact</h2>
       <ul class="routes" id="contact-list"></ul>
     </section>

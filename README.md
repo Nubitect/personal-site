@@ -3,7 +3,7 @@
 Static portfolio built as a split-flap departures board above the clouds, with every section declared as a Terraform resource. No build step, no dependencies.
 
 - Edit content: `content.js` (the only file you need to touch). Empty fields/lists hide their section, and the board counts and Terraform views follow.
-- Sky: `sky.js` draws the clouds in WebGL, only while something moves. Without WebGL a plain gradient shows.
+- Sky: `sky.js` draws the clouds in WebGL, only while something moves. Without WebGL or graphics hardware a plain gradient shows.
 - Fonts: `fonts/` holds Archivo and B612 Mono (both SIL Open Font License).
 - Resume PDF: put it next to `index.html` as `resume.pdf` (or change `resumeUrl`).
 - Preview: open `index.html` in a browser, or `python -m http.server` and visit http://localhost:8000.

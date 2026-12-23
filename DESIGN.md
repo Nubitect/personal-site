@@ -28,6 +28,7 @@ colors:
   headline-flap-top: "#1a2540"
   headline-flap-line: "#000000"
   flap-hover: "#3a4d7c"
+  light-hover: "#d9e4f8"
   go: "#ffd23f"
   go-hover: "#ffe07a"
   on-go: "#10182b"
@@ -116,10 +117,6 @@ typography:
     fontWeight: 400
   address-compact:
     fontFamily: "'B612 Mono', ui-monospace, Menlo, Consolas, monospace"
-    fontSize: "13px"
-    fontWeight: 400
-  status-compact:
-    fontFamily: "Archivo, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "13px"
     fontWeight: 400
 rounded:
@@ -214,7 +211,7 @@ components:
 
 A mechanical split-flap board hangs in open sky. The sky is the page: a drenched blue that falls to a live, volumetric cloud deck. Everything a visitor reads is fixed to an opaque object in front of it, either an ink board or a cloud-white sheet. Letters are physical modules with two halves that turn, not type set on a background.
 
-Terraform is the working vocabulary. Sections are resources with addresses, counts are "(known after apply)" until the board resolves them, and plan, apply and destroy drive the flaps, the status dot and the cloud cover together. Labels, addresses and state words frame the real content; they do not replace it.
+Terraform is the working vocabulary. Sections are resources with addresses, counts are "(known after apply)" until the board resolves them, and plan, apply and destroy drive the flaps and the cloud cover together. Labels, addresses and state words frame the real content; they do not replace it.
 
 The build is dense where it is a board and generous where it is a document. It has two palettes, day and night, chosen by the system color scheme. Night is the same world after dark: the sky, boards and sheets darken, while yellow, light text and the giant headline flaps stay as they are.
 
@@ -245,8 +242,8 @@ Saturated daylight blue holds the page, near-black ink and cloud white hold the 
 
 ### Tertiary
 - **Signal Yellow** (go): the primary action fill, plus the focus ring, input caret and text selection. Text on it is always ink (on-go).
-- **Added Green** (add on ink, good on sheets): things that exist or were created. Resolved counts, the status dot, plan and apply output, "running" and "deployed" states, route verbs, and string values in code.
-- **Destroyed Coral** (cut): destroy output and the hollow status ring when nothing is deployed.
+- **Added Green** (add on ink, good on sheets): things that exist or were created. Resolved counts, plan and apply output, "running" and "deployed" states, route verbs, and string values in code.
+- **Destroyed Coral** (cut): destroy output.
 - **Keyword Blue** (code-keyword): HCL block keywords only.
 
 ### Neutral
@@ -259,7 +256,7 @@ Saturated daylight blue holds the page, near-black ink and cloud white hold the 
 ### Named Rules
 **The Opaque Surface Rule.** Text that can meet cloud sits on an opaque board, sheet or tab. White on the horizon blue is only 1.9:1. Bare white text belongs to the high sky: the bar and the summary beside or under the name.
 
-**The One Yellow Rule.** Yellow fills one thing per view at most: the primary action. Its other uses are the browser-level signals of focus, caret and selection.
+**The One Yellow Rule.** Yellow fills one thing per view at most: the primary action. Its other uses are the command line border and the browser-level signals of focus, caret and selection.
 
 **The Green Exists Rule.** Green marks something that is present, added or a declared value. On sheets use the darker green by day; the bright one is for ink surfaces.
 
@@ -280,9 +277,9 @@ Saturated daylight blue holds the page, near-black ink and cloud white hold the 
 - **Service name** (B612 Mono 700): project names, treated as resource names.
 - **Lead** (400, 18px): the summary, at a 60ch maximum, and the section path tab. From 1200px the summary beside the name scales from 16px to 19px. Home actions use the same size at weight 600.
 - **Body** (400): text on sheets, held to 70ch with pretty wrapping.
-- **Label** (400 or 600): tags, status, route strip, footer.
-- **Code** and **Address** (B612 Mono 400): Terraform source, command line, resource addresses and ids. The skills policy scales from 15px to 18px.
-- **Compact sizes** (13px): the smallest type, used only when space is short. Resource addresses and the pending count use it below 1080px; the status text uses it below 720px.
+- **Label** (400 or 600): tags, route strip, footer.
+- **Code** and **Address** (B612 Mono 400): Terraform source, command line, resource addresses and ids.
+- **Compact sizes** (13px): the smallest type, used only when space is short. Resource addresses and the pending count use it below 1080px.
 
 ### Named Rules
 **The Width Before Size Rule.** When large type must fit, change Archivo's width with `font-stretch`; do not introduce a second display face.
@@ -316,7 +313,7 @@ Corners are small and scale with the object: tags (4px), navigation links and co
 
 The cut is the signature line. Large flaps carry a dark 1px border on each side of the split. Small flaps on board rows drop it because the two-tone halves already show the split and a line would cut the glyph.
 
-Lines elsewhere are 1px solid rules. The dashed 2px line is reserved for connections in the request path. List markers are short 9px by 2px dashes. The only circle is the 9px status dot. The geodesic dome logo is line work and appears once, in the bar.
+Lines elsewhere are 1px solid rules. The dashed 2px line is reserved for connections in the request path. List markers are 6px round bullets, the only circles. The geodesic dome logo is line work and appears once, in the bar.
 
 ## Components
 
@@ -340,17 +337,17 @@ Lines elsewhere are 1px solid rules. The dashed 2px line is reserved for connect
 - One sheet holds a whole section and is divided by rules. Contact is the exception: each route is its own sheet.
 
 ### Panel Tab
-- A label that grows out of the panel below it: the title on the home board, the resource path on a section. It takes the panel's own color, so it turns ink on Skills and whenever a section shows its Terraform source.
+- A label that grows out of the panel below it: the title on the home board, the resource path on a section. It takes the panel's own color, so it turns ink whenever a section shows its Terraform source.
 - It is a label, not a control: no hover state, and its joined shape keeps it from reading as a button.
 
 ### Inputs / Fields
-- **Style:** the command line is a mono field with no box, set in the board after a `$ terraform` label. The placeholder names the command whose output is showing.
+- **Style:** the command line is a dark field with a 2px yellow border at the foot of the board, with `$ terraform` in bold inside. The border is what makes it findable. Focusing it opens an ink panel under it, scrolled into view, listing every command and what it does; click or arrow keys pick one, Escape closes.
 - **Focus:** yellow caret and the standard ring.
 - **Output:** printed under the field as a live status region, green for added and coral for destroyed. Unknown commands get a plain sentence pointing to help.
 
 ### Navigation
 - Lowercase section names in body type. Hover adds a 16% white wash. The current section is an ink key, which becomes flap blue once the bar itself turns ink.
-- The status dot is filled green with "All systems operational", or a hollow coral ring with "Nothing deployed".
+- Contact is a light button (hover #d9e4f8) at the right end of the bar on every view, not a navigation link.
 
 ### Split Flap
 - Two fixed halves and one falling leaf per letter. Each cell passes the letters just before its target, 32ms per half turn, then lands more slowly at 95ms per half. Cells start 38ms apart, left to right.
@@ -362,7 +359,7 @@ Lines elsewhere are 1px solid rules. The dashed 2px line is reserved for connect
 - Opening a row carries its flaps into the section heading (0.55s, strong ease-out) while the new page wipes up from the bottom.
 
 ### Terraform Source
-- Every section except Skills can switch from its sheet to the HCL that declares the same content. Skills is always shown as a policy document. Keywords are blue and strings green on ink.
+- Every section can switch from its sheet to the HCL that declares the same content. Resource types carry no provider prefix. Keywords are blue and strings green on ink.
 
 ## Do's and Don'ts
 
