@@ -4,7 +4,7 @@ Static portfolio: split-flap lettering over the pressure lines of a weather char
 
 - Edit content: `content.js` (the only file you need to touch). Empty fields/lists hide their section. `about` is the front page Summary and `contents` holds one line per tab, so update them when your roles, results or GPA change.
 - Background: `contours.svg`, a still image. Each section shows a different part of it (`--at` in `style.css`).
-- Home picture: the logo's dome, drawn inline in `index.html`. If `logo.svg` changes, change it there too.
+- Home picture: the logo's dome, drawn inline in `index.html`. If `logo.svg` changes, change it there too, and the joint positions (`JOINTS` in `main.js`) that carry the section links.
 - Fonts: `fonts/` holds Archivo (SIL Open Font License).
 - Resume PDF: put it next to `index.html` as `resume.pdf` (or change `resumeUrl`).
 - Preview: open `index.html` in a browser, or `python -m http.server` and visit http://localhost:8000.

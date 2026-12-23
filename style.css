@@ -70,11 +70,29 @@ h1 { display: flex; gap: calc(var(--w) * .6); line-height: 0; --w: calc(100cqw /
 .reach-list { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 22px; }
 .btn { display: inline-block; margin-top: 26px; padding: 12px 24px; border-radius: 3px; background: var(--ink); color: var(--dark); font-weight: 650; text-decoration: none; transition: background .2s; }
 .btn:hover { background: #d9e4f8; }
-.dome { flex: 0 1 auto; display: block; width: min(46vw, 720px, 88svh); min-width: 0; }
+.domewrap { position: relative; flex: none; margin: 0 100px 0 48px; /* room for the labels */ }
+.dome { display: block; width: min(36vw, 600px, 74svh); }
 .dome .solid { fill: var(--ground); }
 .facets { fill: #fff; animation: fade .9s .7s both; }
 .struts { fill: none; stroke: #fff; stroke-width: .45; stroke-linecap: round; }
 .struts path { stroke-dasharray: 1; animation: draw .7s calc(var(--i) * 35ms) var(--ease) both; }
+/* the dome is a menu: a dot and a label on each upper joint, and its panels light up on hover */
+.joints a { position: absolute; left: var(--x); top: var(--y); font-size: 20px; font-weight: 650; line-height: 1.2; white-space: nowrap; animation: fade .6s calc(.7s + var(--i) * 90ms) ease-out both; }
+.joints a::before { content: ""; position: absolute; width: 22px; height: 22px; margin: -11px; border: 3px solid var(--ground); border-radius: 50%; background: var(--ink); transition: transform .35s var(--ease); }
+.joints span { position: absolute; padding: 6px 4px; text-decoration: underline 1px; text-underline-offset: .25em; }
+.joints a:hover span { text-decoration-thickness: 3px; }
+.joints .left span { right: 14px; bottom: -4px; }
+.joints .right span { left: 14px; bottom: -4px; }
+.joints .top span { bottom: 13px; translate: -50%; }
+.joints a:is(:hover, :focus-visible)::before { transform: scale(1.4); }
+.joints a:focus-visible { outline: none; }
+.joints a:focus-visible span { outline: 3px solid var(--ink); }
+.facets path { transition: opacity .35s; }
+.domewrap:has(a:nth-child(1):is(:hover, :focus-visible)) .facets path:is(:nth-child(1), :nth-child(2), :nth-child(3)),
+.domewrap:has(a:nth-child(2):is(:hover, :focus-visible)) .facets path:is(:nth-child(3), :nth-child(4)),
+.domewrap:has(a:nth-child(3):is(:hover, :focus-visible)) .facets path:is(:nth-child(4), :nth-child(5), :nth-child(8)),
+.domewrap:has(a:nth-child(4):is(:hover, :focus-visible)) .facets path:is(:nth-child(8), :nth-child(9), :nth-child(12)),
+.domewrap:has(a:nth-child(5):is(:hover, :focus-visible)) .facets path:is(:nth-child(12), :nth-child(14)) { opacity: .5; }
 @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fade { from { opacity: 0; } }
 /* the ground the dome stands on */
@@ -158,9 +176,14 @@ footer { padding: 14px var(--edge) 20px; background: var(--dark); color: var(--s
   h1 { flex-direction: column; gap: 6px; --w: calc((100cqw - 6px) / (var(--longest) * 1.04)); --h: calc(var(--w) * 1.5); --f: calc(var(--w) * 1.25); }
   h1 .cell { font-stretch: 66%; }
   .scene { flex-direction: column; align-items: center; justify-content: flex-start; gap: 0; margin-top: 28px; }
-  .dome { width: min(100%, 420px); }
   .hero { min-height: 0; }
-  .dome { margin-top: 12px; }
+  .domewrap { margin: 28px 48px 0 88px; }
+  .dome { width: min(calc(100cqw - 136px), 420px); }
+  .joints a { font-size: 16px; }
+  .joints span { padding: 3px 4px; }
+  .joints a::before { width: 16px; height: 16px; margin: -8px; }
+  .joints .left span { right: 9px; }
+  .joints .right span { left: 9px; }
   .block { padding: 32px 0 48px; }
   .contents a { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
   #view h2 { margin-block: 32px 24px; }

@@ -85,6 +85,12 @@ $("#name").innerHTML = `<span class="sr">${esc(S.name)}</span>` + words.map((w) 
 $("#name").style.cssText = `--letters:${S.name.replace(/ /g, "").length};--longest:${Math.max(...words.map((w) => w.length))};--gaps:${words.length - 1}`;
 $("#nav").innerHTML = each(ids, (id) => `<a href="#${id}">${VIEWS[id][0]}</a>`);
 $("#reach").innerHTML = each(S.contact, (c) => `<li>${link(c.href, c.text)}</li>`);
+// Where the dome's five upper joints sit, in % of the drawing, and which side the label goes.
+const JOINTS = [[7.7, 51, "left"], [25.6, 15.3, "left"], [50, 2.3, "top"], [74.4, 15.3, "right"], [92.3, 51, "right"]];
+$("#joints").innerHTML = each(ids.filter((id) => id !== "contact").slice(0, 5), (id, i) => {
+  const [x, y, side] = JOINTS[i];
+  return `<a class="${side}" style="--x:${x}%;--y:${y}%;--i:${i}" href="#${id}"><span>${VIEWS[id][0]}</span></a>`;
+});
 // [text](address) in the summary becomes a link; everything else is escaped.
 const prose = (text) => (text || "").split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
   const [, label, href] = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/) || [];
@@ -96,7 +102,7 @@ $("#ground").innerHTML =
   + block("Roles", S.experience?.length ? `<ul class="roles">${each(S.experience.slice(0, 4), (x) =>
     `<li><h3>${esc(x.role)}</h3>${meta(x.org)}${meta([x.start, x.end].filter(Boolean).join(" to "))}</li>`)}</ul><p><a href="#experience">Full experience</a></p>` : "")
   // Contact is left out: its links are already at the top of this page.
-  + block("Contents", `<nav aria-label="Sections"><ul class="contents">${each(ids.filter((id) => id !== "contact"), (id) =>
+  + block("Contents", `<nav aria-label="Contents"><ul class="contents">${each(ids.filter((id) => id !== "contact"), (id) =>
     `<li><a href="#${id}"><strong>${VIEWS[id][0]}</strong><span>${esc(S.contents?.[id])}</span></a></li>`)}</ul></nav>`);
 
 /* ---------- gentle motion on scroll: things settle once, as they come into view ---------- */

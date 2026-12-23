@@ -67,6 +67,11 @@ typography:
     fontFamily: "Archivo, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "16px"
     fontWeight: 400
+  joint:
+    fontFamily: "Archivo, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "20px"
+    fontWeight: 650
+    lineHeight: 1.2
   body:
     fontFamily: "Archivo, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "18px"
@@ -112,7 +117,7 @@ One deep blue page, white text, and dark split-flap letters that turn into place
 
 ## Layout
 
-- Home: the name on one full-width line, the intro, contact links and resume button on the left, and the dome on the right, standing on a full-width dark ground. The ground holds Summary, Roles and Contents, split by thick white rules. The Summary heading shows above the fold. Home has no top bar.
+- Home: the name on one full-width line, the intro, contact links and resume button on the left, and the dome on the right, standing on a full-width dark ground. The ground holds Summary, Roles and Contents, split by thick white rules. The Summary heading shows above the fold. The dome is also the menu: a white dot and an underlined label on each of its five upper joints open the sections, and the panels around a joint light up on hover. Home has no top bar.
 - Roles: up to four columns, each under a blue rule. Contents: one ruled row per tab, name left and one line right; the whole row is the link. Contact is not in Contents because its links are at the top.
 - Sections: the heading floats in a blue strip, slightly below its center, and never touches the ground. Below it the same dark ground as home runs edge to edge, split by thin rules into rows. Each row has a label or date on the left and content on the right. No side margins of blue, no cards, no tag chips.
 - Tab bar: sections on the left, Contact alone at the far right. The open tab has a 3px white line and white text; the others are `quiet`. No filled tab.

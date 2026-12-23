@@ -7,9 +7,9 @@
   <meta name="description" content="Resume, cyber competitions and projects.">
   <meta name="theme-color" content="#18439f">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="content.js?v=4" defer></script>
-  <script src="main.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="content.js?v=5" defer></script>
+  <script src="main.js?v=5" defer></script>
 </head>
 <body>
   <header class="topbar" id="bar" hidden>
@@ -28,12 +28,15 @@
             <ul class="reach-list" id="reach" aria-label="Contact"></ul>
             <a class="btn" id="resume-link" href="#">Download resume</a>
           </div>
-          <!-- the logo, drawn large and standing on the ground below -->
+          <!-- the logo, drawn large and standing on the ground below; the joints along its top open the sections -->
+          <div class="domewrap">
           <svg class="dome" viewBox="17 45 86 43" aria-hidden="true">
           <path class="solid" d="M18 88A42 42 0 0 1 102 88Z"/>
           <g class="facets"><path opacity="0.16" d="M18 88L23.6 67L36.9 88Z"/><path opacity="0.16" d="M23.6 67L36.9 88L43.7 71.7Z"/><path opacity="0.19" d="M23.6 67L39 51.6L43.7 71.7Z"/><path opacity="0.19" d="M39 51.6L43.7 71.7L60 46Z"/><path opacity="0.17" d="M43.7 71.7L60 46L60 64.9Z"/><path opacity="0.14" d="M43.7 71.7L60 64.9L60 88Z"/><path opacity="0.13" d="M36.9 88L43.7 71.7L60 88Z"/><path opacity="0.17" d="M60 46L60 64.9L81 51.6Z"/><path opacity="0.15" d="M60 64.9L76.3 71.7L81 51.6Z"/><path opacity="0.13" d="M60 64.9L60 88L76.3 71.7Z"/><path opacity="0.1" d="M60 88L76.3 71.7L83.1 88Z"/><path opacity="0.13" d="M76.3 71.7L81 51.6L96.4 67Z"/><path opacity="0.08" d="M76.3 71.7L83.1 88L102 88Z"/><path opacity="0.09" d="M76.3 71.7L96.4 67L102 88Z"/></g>
           <g class="struts"><path pathLength="1" style="--i:0" d="M18 88L23.6 67"/><path pathLength="1" style="--i:1" d="M23.6 67L36.9 88"/><path pathLength="1" style="--i:2" d="M23.6 67L39 51.6"/><path pathLength="1" style="--i:3" d="M23.6 67L43.7 71.7"/><path pathLength="1" style="--i:4" d="M36.9 88L43.7 71.7"/><path pathLength="1" style="--i:5" d="M39 51.6L43.7 71.7"/><path pathLength="1" style="--i:6" d="M39 51.6L60 46"/><path pathLength="1" style="--i:7" d="M43.7 71.7L60 64.9"/><path pathLength="1" style="--i:8" d="M43.7 71.7L60 88"/><path pathLength="1" style="--i:9" d="M43.7 71.7L60 46"/><path pathLength="1" style="--i:10" d="M60 64.9L60 88"/><path pathLength="1" style="--i:11" d="M60 46L60 64.9"/><path pathLength="1" style="--i:12" d="M60 88L76.3 71.7"/><path pathLength="1" style="--i:13" d="M60 64.9L76.3 71.7"/><path pathLength="1" style="--i:14" d="M60 46L81 51.6"/><path pathLength="1" style="--i:15" d="M60 64.9L81 51.6"/><path pathLength="1" style="--i:16" d="M76.3 71.7L81 51.6"/><path pathLength="1" style="--i:17" d="M76.3 71.7L83.1 88"/><path pathLength="1" style="--i:18" d="M76.3 71.7L96.4 67"/><path pathLength="1" style="--i:19" d="M81 51.6L96.4 67"/><path pathLength="1" style="--i:20" d="M76.3 71.7L102 88"/><path pathLength="1" style="--i:21" d="M96.4 67L102 88"/><path pathLength="1" style="--i:0" d="M18 88A42 42 0 0 1 102 88"/></g>
         </svg>
+            <nav class="joints" id="joints" aria-label="Sections"></nav>
+          </div>
         </div>
       </div>
       <div class="ground" id="ground"></div>

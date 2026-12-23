@@ -17,6 +17,6 @@ OWN-WORLD: Deep blue ground with faint pressure lines from a weather chart on ev
 
 STORY: The name turns into place, the visitor reads one sentence, then takes the resume or opens a section, and the tab bar drops in.
 
-FIRST VIEWPORT: Name on a single line of flaps across the page; below it the title, summary and Download resume on the left, the logo's dome large on the right, standing on a dark ground whose Summary heading shows above the fold. Contact links sit with the intro. No top bar. Below: Summary, Roles, then Contents, which links to the tabs.
+FIRST VIEWPORT: Name on a single line of flaps across the page; below it the title, summary and Download resume on the left, the logo's dome large on the right, its five upper joints labelled as links to the sections, standing on a dark ground whose Summary heading shows above the fold. Contact links sit with the intro. No top bar. Below: Summary, Roles, then Contents, which links to the tabs.
 
 FORM: Pressure map, chosen by the owner from four sketches. seed: none (pinned). Signature: the split-flap turn, kept at the owner's request. The background is still.
