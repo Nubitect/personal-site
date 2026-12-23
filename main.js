@@ -143,13 +143,22 @@ function show(id, focus) {
     sweep($("h2", view));
     watch($$(".row", view));
   } else $$(".word").forEach((w, i) => sweep(w, { delay: i * 200 }));
-  scrollTo({ top: id || location.hash === "#top" ? 0 : homeScroll, behavior: "instant" });
+  scrollTo({ top: id ? 0 : homeScroll, behavior: "instant" });
   if (focus) $(id ? "#view h2" : "h1").focus({ preventScroll: true });
 }
 const wanted = () => ids.find((id) => `#${id}` === location.hash);
-addEventListener("hashchange", () => {
+const route = () => {
   const id = wanted();
   if (id === current) return;
   document.startViewTransition && !calm.matches ? document.startViewTransition(() => show(id, true)) : show(id, true);
+};
+addEventListener("hashchange", route);
+// The name goes to the plain address without reloading, so the page change still animates.
+$(".brand").addEventListener("click", (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return; // new tab or window
+  e.preventDefault();
+  history.pushState(null, "", location.pathname);
+  homeScroll = 0;
+  route();
 });
 show(wanted());
