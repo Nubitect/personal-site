@@ -85,11 +85,13 @@ $("#name").innerHTML = `<span class="sr">${esc(S.name)}</span>` + words.map((w) 
 $("#name").style.cssText = `--letters:${S.name.replace(/ /g, "").length};--longest:${Math.max(...words.map((w) => w.length))};--gaps:${words.length - 1}`;
 $("#nav").innerHTML = each(ids, (id) => `<a href="#${id}">${VIEWS[id][0]}</a>`);
 $("#reach").innerHTML = each(S.contact, (c) => `<li>${link(c.href, c.text)}</li>`);
-// Where the dome's five upper joints sit, in % of the drawing, and which side the label goes.
-const JOINTS = [[7.7, 51, "left"], [25.6, 15.3, "left"], [50, 2.3, "top"], [74.4, 15.3, "right"], [92.3, 51, "right"]];
+// The dome's five upper joints, in the drawing's own coordinates, and which side the label goes.
+const JOINTS = [[23.6, 67, "left"], [39, 51.6, "left"], [60, 46, "top"], [81, 51.6, "right"], [96.4, 67, "right"]];
+const drawing = $(".dome").viewBox.baseVal;
+const share = (at, start, size) => `${((at - start) / size) * 100}%`;
 $("#joints").innerHTML = each(ids.filter((id) => id !== "contact").slice(0, 5), (id, i) => {
   const [x, y, side] = JOINTS[i];
-  return `<a class="${side}" style="--x:${x}%;--y:${y}%;--i:${i}" href="#${id}"><span>${VIEWS[id][0]}</span></a>`;
+  return `<a class="${side}" style="--x:${share(x, drawing.x, drawing.width)};--y:${share(y, drawing.y, drawing.height)};--i:${i}" href="#${id}"><span>${VIEWS[id][0]}</span></a>`;
 });
 // [text](address) in the summary becomes a link; everything else is escaped.
 const prose = (text) => (text || "").split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {

@@ -78,7 +78,7 @@ h1 { display: flex; gap: calc(var(--w) * .6); line-height: 0; --w: calc(100cqw /
 .struts path { stroke-dasharray: 1; animation: draw .7s calc(var(--i) * 35ms) var(--ease) both; }
 /* the dome is a menu: a dot and a label on each upper joint, and its panels light up on hover */
 .joints a { position: absolute; left: var(--x); top: var(--y); font-size: 20px; font-weight: 650; line-height: 1.2; white-space: nowrap; animation: fade .6s calc(.7s + var(--i) * 90ms) ease-out both; }
-.joints a::before { content: ""; position: absolute; width: 22px; height: 22px; margin: -11px; border: 3px solid var(--ground); border-radius: 50%; background: var(--ink); transition: transform .35s var(--ease); }
+.joints a::before { content: ""; position: absolute; left: 0; top: 0; translate: -50% -50%; box-sizing: border-box; width: 28px; height: 28px; border: 3px solid var(--ground); border-radius: 50%; background: var(--ink); transition: transform .35s var(--ease); }
 .joints span { position: absolute; padding: 6px 4px; text-decoration: underline 1px; text-underline-offset: .25em; }
 .joints a:hover span { text-decoration-thickness: 3px; }
 .joints .left span { right: 14px; bottom: -4px; }
@@ -181,7 +181,7 @@ footer { padding: 14px var(--edge) 20px; background: var(--dark); color: var(--s
   .dome { width: min(calc(100cqw - 136px), 420px); }
   .joints a { font-size: 16px; }
   .joints span { padding: 3px 4px; }
-  .joints a::before { width: 16px; height: 16px; margin: -8px; }
+  .joints a::before { width: 22px; height: 22px; }
   .joints .left span { right: 9px; }
   .joints .right span { left: 9px; }
   .block { padding: 32px 0 48px; }
