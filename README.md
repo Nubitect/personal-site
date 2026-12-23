@@ -13,4 +13,5 @@ Static portfolio built as a split-flap departures board above the clouds, with e
 Any static host works. Upload `index.html`, `style.css`, `main.js`, `sky.js`, `content.js`, `fonts/`, `papers/`, `logo.svg` and the resume PDF.
 
 - GitHub Pages: push to a repo, enable Pages on the main branch.
+- When you change `index.html`, `style.css`, `sky.js` or `main.js`, raise the `?v=` number on all four asset links in `index.html`. Browsers keep old files for 10 minutes, and an old script on a new page breaks the site.
 - S3 + CloudFront (fits the theme): `aws s3 sync . s3://<bucket> --exclude ".git/*" --exclude "*.md" --exclude ".impeccable/*"`, then put a CloudFront distribution in front of the bucket.
