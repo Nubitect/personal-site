@@ -8,7 +8,7 @@ window.SITE = {
   about: {
     lead: "I'm a network administrator intern at Penn State's Applied Research Laboratory (ARL), and I join IBM as a Security Consultant in May 2027.",
     detail:
-      "I'm earning a B.S. in Cybersecurity Analytics and Operations (3.92 GPA) with minors in Economics and Politics & Public Policy, and I'm CompTIA Security+ certified. I wrote the rules behind every alert in Elastic SIEM for the [DOE CyberForce Competition](#competitions), built [workshop environments on Kubernetes](#projects) for the Competitive Cybersecurity Organization (CCSO), and co-wrote a [risk assessment](papers/aliquippa-risk-assessment.pdf) of the 2023 attack on Aliquippa's water authority.",
+      "I'm earning a B.S. in Cybersecurity Analytics and Operations (3.9 GPA) with minors in Economics and Politics & Public Policy, and I'm CompTIA Security+ certified. I wrote the rules behind every alert in Elastic SIEM for the [DOE CyberForce Competition](#competitions), built [workshop environments on Kubernetes](#projects) for the Competitive Cybersecurity Organization (CCSO), and co-wrote a [risk assessment](papers/aliquippa-risk-assessment.pdf) of the 2023 attack on Aliquippa's water authority.",
   },
   // One line per tab for the front page Contents
   contents: {
