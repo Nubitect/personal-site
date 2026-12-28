@@ -12,7 +12,7 @@ Primary: internship recruiters and hiring managers for cloud and security roles,
 
 ## Product Purpose
 
-William Zahradnik's personal portfolio. It presents experience, cyber competitions, projects, skills, education and contact details. Success is a recruiter downloading the resume or getting in touch.
+William Zahradnik's personal portfolio. It presents experience, cyber competitions, projects, skills, education and contact details. Success is a recruiter opening the resume or getting in touch.
 
 ## Positioning
 
@@ -29,7 +29,8 @@ A cybersecurity operations student focused on cloud infrastructure and security,
 
 - A light cloud and weather theme that stays technical, calm and still. No Terraform or infrastructure-as-code styling, and no realistic clouds (owner's request, December 2026).
 - The split-flap letter animation stays.
-- The dome logo is the home page picture; the name and small logo appear in the tab bar only, never at the top of the home page (owner's request).
+- The dome logo is the home page picture; the name and small logo appear in the sections only, never at the top of the home page (owner's request).
+- The dome is the menu on every page. There is no tab bar (owner's request, December 2026).
 - Geodesic dome logo in `logo.svg`.
 - Reference sites named by the owner for how dynamic a portfolio can be: Umbra Studio (umbrastudio.world), Juicylads, Louver, Studio HRSE.
 - All existing content is kept.

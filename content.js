@@ -2,37 +2,48 @@
 // Leave a field as "" or [] to hide it.
 window.SITE = {
   name: "William Zahradnik",
-  title: "Cybersecurity Operations Student",
-  summary:
-    "Penn State Cybersecurity Operations Student focused on cloud infrastructure and cryptography.",
+  title: "Cybersecurity student at Penn State",
+  summary: "Focused on cloud infrastructure and cryptography.",
   // The front page Summary. Link words with [text](address); "#projects" and the like open a tab.
   about: {
-    lead: "Penn State cybersecurity student who builds and automates the workshop infrastructure that 50+ CCSO members train on.",
+    lead: "I'm a network administrator intern at Penn State's Applied Research Laboratory (ARL), and I join IBM as a Security Consultant in May 2027.",
     detail:
-      "B.S. in Cybersecurity Analytics and Operations (3.92 GPA) with minors in Economics and Politics & Public Policy, and a Learning Assistant for Cyber 100 in Fall 2026. CompTIA Security+ certified. I ran the core router for my team at the [NCAE Cyber Games](#competitions), simulated an [8-router campus network](#projects), and wrote a [risk assessment](papers/aliquippa-risk-assessment.pdf) of the 2023 attack on Aliquippa's water authority.",
+      "I'm earning a B.S. in Cybersecurity Analytics and Operations (3.92 GPA) with minors in Economics and Politics & Public Policy, and I'm CompTIA Security+ certified. I wrote the rules behind every alert in Elastic SIEM for the [DOE CyberForce Competition](#competitions), built [workshop environments on Kubernetes](#projects) for the Competitive Cybersecurity Organization (CCSO), and co-wrote a [risk assessment](papers/aliquippa-risk-assessment.pdf) of the 2023 attack on Aliquippa's water authority.",
   },
   // One line per tab for the front page Contents
   contents: {
-    experience: "Cloud Systems Administrator for CCSO, Learning Assistant for Cyber 100 at Penn State, and lead internships in consulting and software development.",
-    competitions: "6th of 12 at the NCAE Cyber Games and 16th of 100 at the Department of Energy CyberForce Competition.",
-    projects: "Automated workshop infrastructure for CCSO, a simulated campus network, and papers on critical infrastructure and healthcare security.",
-    skills: "Security, infrastructure, networking, languages and professional skills.",
-    education: "B.S. in Cybersecurity Analytics and Operations at Penn State, 3.92 GPA, with certifications, honors and coursework.",
+    experience: "IBM, ARL, teaching Cyber 100, and lead internships in consulting and software development.",
+    competitions: "6th of 12 at the NCAE Cyber Games and 16th of 100 at the DOE CyberForce Competition.",
+    projects: "Workshop environments on Kubernetes, a simulated campus network, and papers on water and healthcare security.",
+    skills: "Security, cloud, Kubernetes, automation, networking, storage and programming languages.",
+    education: "B.S. in Cybersecurity Analytics and Operations, with certifications, honors and coursework.",
   },
-  resumeUrl: "William_Zahradnik_Resume.pdf", // drop your PDF next to index.html to show the download button
+  resumeUrl: "William_Zahradnik_Resume.pdf", // drop your PDF next to index.html to show the resume button
 
   experience: [
     {
-      role: "Cloud Systems Administrator",
-      org: "Competitive Cybersecurity Organization (CCSO)",
+      role: "Security Consultant, Cyber Strategy and Risk",
+      org: "IBM",
       location: "University Park, PA",
-      start: "May 2026",
-      end: "Present",
+      start: "May 2027",
+      end: "May 2028",
       bullets: [
-        "Build and automate workshop environments with Ansible, deployed on Kubernetes clusters on CCSO's on-premises server for 50+ members.",
-        "Deployed Authentik for single sign-on (SSO) and centralized identity and access management across CCSO's public-facing web server and workshops.",
+        "",
+        "",
       ],
-      tags: ["Ansible", "Kubernetes", "Authentik", "SSO", "IAM"],
+      tags: [],
+    },
+    {
+      role: "Network Administrator Intern",
+      org: "Applied Research Laboratory (ARL)",
+      location: "University Park, PA",
+      start: "Dec 2026",
+      end: "May 2027",
+      bullets: [
+        "",
+        "",
+      ],
+      tags: [],
     },
     {
       role: "Learning Assistant, Cyber 100",
@@ -96,7 +107,7 @@ window.SITE = {
   // pdf: path to the paper (e.g. "papers/name.pdf"); shows a "Read paper" button
   projects: [
     {
-      name: "ccso-workshop-infra",
+      name: "CCSO Workshop Infrastructure",
       category: "personal",
       description:
         "Ansible-automated workshop environments running on CCSO's on-prem Kubernetes clusters, with Authentik SSO for member sign-in.",
@@ -105,7 +116,7 @@ window.SITE = {
       demo: "",
     },
     {
-      name: "campus-network-sim",
+      name: "Campus Network Simulation",
       category: "network",
       description:
         "Simulated an 8-router campus network in Cisco Packet Tracer: addressing, forwarding paths and redundant links with RIP failover. Traced ARP and gateway forwarding in Wireshark to separate Layer 2 delivery from Layer 3 routing.",
@@ -114,7 +125,7 @@ window.SITE = {
       demo: "",
     },
     {
-      name: "aliquippa-risk-assessment",
+      name: "Defending Water Infrastructure from IRGC-Affiliated Cyber Threats",
       category: "papers",
       description:
         "Risk assessment and best-practice response report on the 2023 IRGC attack on the Municipal Water Authority of Aliquippa, PA.",
@@ -124,7 +135,7 @@ window.SITE = {
       demo: "",
     },
     {
-      name: "hipaa-infra-proposal",
+      name: "Securing the Pulse of America: A Proposal for Mandatory Cybersecurity Standards in Healthcare",
       category: "papers",
       description:
         "Proposal for infrastructure security measures in HIPAA-regulated healthcare, focused on network segmentation and IoT device management.",
@@ -134,7 +145,7 @@ window.SITE = {
       demo: "",
     },
     {
-      name: "personal-site",
+      name: "Personal Portfolio Website",
       category: "personal",
       description: "This site: a static portfolio.",
       tags: ["HTML", "CSS", "JavaScript"],
@@ -144,10 +155,15 @@ window.SITE = {
   ],
 
   skills: {
-    Security: ["Elastic SIEM", "Incident response", "NIST CSF", "Risk assessment", "IAM / SSO", "Security policy"],
-    Infrastructure: ["Linux", "Docker", "Kubernetes", "Ansible"],
-    Networking: ["Wireshark", "Cisco Packet Tracer", "OSPF/BGP (studying)"],
-    Languages: ["Python", "SQL"],
+    Security: ["Elastic SIEM", "Detection rules", "Elastic Defend", "Suricata", "Zeek", "StackRox", "Greenbone (OpenVAS)", "Threat intelligence feeds", "Kubernetes pod security", "Patch management", "Incident response", "NIST CSF", "Risk assessment", "Security policy"],
+    Identity: ["IAM / SSO", "Authentik", "OpenID Connect", "Keystone federation", "DefGuard", "Ansible Vault"],
+    Cloud: ["OpenStack (Nova, Neutron, Cinder, Glance, Keystone, Heat, Horizon)", "Oracle Cloud (OKE)", "Crossplane", "Cloudflare"],
+    Kubernetes: ["Kubernetes", "Kubespray", "Helm", "Rancher", "Harbor", "Kyverno", "Calico", "MetalLB", "NGINX Ingress", "cert-manager", "ExternalDNS"],
+    Automation: ["Ansible", "GitHub Actions", "Argo CD", "PXE boot", "Ubuntu Autoinstall", "cloud-init"],
+    Infrastructure: ["Linux", "Docker", "containerd", "KVM / libvirt", "Cisco UCS servers", "Prometheus", "Beszel", "Uptime Kuma"],
+    Networking: ["MikroTik RouterOS", "VLANs", "VXLAN", "Open vSwitch", "WireGuard", "NetFlow / IPFIX", "DNS", "TLS certificates", "Wireshark", "Cisco Packet Tracer", "OSPF/BGP (studying)"],
+    "Storage and data": ["Ceph (Rook)", "Longhorn", "MinIO (S3)", "PostgreSQL", "MariaDB", "Redis", "RabbitMQ", "Memcached"],
+    Languages: ["Python", "Bash", "SQL", "YAML", "Jinja2", "PowerShell"],
     Professional: ["Leadership", "Communication", "Technical writing"],
   },
 
@@ -156,7 +172,7 @@ window.SITE = {
       school: "The Pennsylvania State University · College of IST",
       degree: "B.S. Cybersecurity Analytics and Operations",
       when: "Current",
-      note: "Minors in Economics and Politics & Public Policy · GPA 3.92/4.00",
+      note: "Minors in Economics and Politics & Public Policy · GPA 3.9/4.00",
     },
     {
       school: "DC International School",

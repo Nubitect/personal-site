@@ -7,14 +7,17 @@
   <meta name="description" content="Resume, cyber competitions and projects.">
   <meta name="theme-color" content="#18439f">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="content.js?v=7" defer></script>
-  <script src="main.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="content.js?v=8" defer></script>
+  <script src="main.js?v=8" defer></script>
 </head>
 <body>
   <header class="topbar" id="bar" hidden>
-    <a class="brand" href="./"><img src="logo.svg" alt="" width="52" height="26"><span data-bind="name"></span></a>
-    <nav id="nav" aria-label="Sections"></nav>
+    <a class="brand" href="./">
+      <svg class="logo" id="logo" viewBox="6 40 108 54" aria-hidden="true"></svg>
+      <div class="who"><span data-bind="name"></span><i class="sr">, front page</i><small aria-hidden="true">Front page</small></div>
+    </a>
+    <a class="btn to-contact" href="#contact">Contact</a>
   </header>
 
   <main>
@@ -26,7 +29,7 @@
             <p class="title" data-bind="title"></p>
             <p class="summary" data-bind="summary"></p>
             <ul class="reach-list" id="reach" aria-label="Contact"></ul>
-            <a class="btn" id="resume-link" href="#">Download resume</a>
+            <a class="btn" id="resume-link" href="#" target="_blank" rel="noopener">View resume</a>
           </div>
           <!-- the logo, drawn large and standing on the ground below; the joints along its top open the sections -->
           <div class="domewrap">
@@ -42,6 +45,9 @@
       <div class="ground" id="ground"></div>
     </section>
     <section id="view" hidden></section>
+    <!-- main.js copies the front page dome into these two: the menu in every section, and the corner dome that comes up on scroll -->
+    <nav id="dock" aria-label="Sections" hidden></nav>
+    <div id="corner" hidden><button id="up" aria-label="Back to the top"></button><nav id="corner-nav" aria-label="Sections, from the corner"></nav></div>
   </main>
 
   <footer>&copy; <span id="year"></span> <span data-bind="name"></span></footer>
