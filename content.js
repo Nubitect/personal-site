@@ -27,10 +27,7 @@ window.SITE = {
       location: "University Park, PA",
       start: "May 2027",
       end: "May 2028",
-      bullets: [
-        "",
-        "",
-      ],
+      bullets: [],
       tags: [],
     },
     {
@@ -39,10 +36,7 @@ window.SITE = {
       location: "University Park, PA",
       start: "Dec 2026",
       end: "May 2027",
-      bullets: [
-        "",
-        "",
-      ],
+      bullets: [],
       tags: [],
     },
     {
